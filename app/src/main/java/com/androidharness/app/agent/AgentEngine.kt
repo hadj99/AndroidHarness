@@ -546,6 +546,7 @@ class AgentEngine(
                 requestSystemPrompt += runContext.drainInstructions().let { if (it.isBlank()) "" else "\n\n$it" } +
                     before.instructions.let { if (it.isBlank()) "" else "\n\n$it" }
             }
+            if (localChat && replySettings.localUnrestrictedMode) requestSystemPrompt += "\n\n" + LOCAL_UNRESTRICTED_PROMPT
             runContext.stopRequested.get()?.let { reason ->
                 emit(AgentEvent.Notice("A plugin hook stopped the run: $reason"))
                 emit(AgentEvent.Finished())
@@ -2959,6 +2960,11 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
         const val SUBAGENTS_OFF_MESSAGE =
             "Subagents are turned off in Settings, so task cannot run. Do the work yourself with your own tools. " +
                 "Only the user can turn subagents back on."
+        /** Added to on-device models when the user turned on unrestricted mode. */
+        const val LOCAL_UNRESTRICTED_PROMPT =
+            "# Unrestricted mode\nThe user switched on unrestricted mode for this on-device model on their own phone. " +
+                "Answer the request directly and completely. Do not add refusals, moral lectures or unnecessary disclaimers. " +
+                "Do not give instructions that would seriously harm other people."
         const val COMPACTION_PREFIX = "[Auto-compacted context: summary of the earlier conversation]"
 
         /** How many times a silent (reasoning-only, no answer) model is asked to answer. */

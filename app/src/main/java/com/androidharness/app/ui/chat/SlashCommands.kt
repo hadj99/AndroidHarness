@@ -251,6 +251,9 @@ object SlashCommands {
 
             Goal: learn this topic from the web, keep the durable facts as memory, and report what you learned.
 
+            Run this as ONE background task so the user can keep chatting: call task with background true, learn true, a short name, and this whole list as its prompt. Then tell the user it is learning in the background and that they can ask you for the result later (subagent_status shows progress). If the task is refused, run the steps yourself in this turn.
+
+            Steps for the learning task:
             1. Plan 3 to 5 sub-questions covering basics, practice and common pitfalls. Track them with todo_write.
             2. For each sub-question, search with web_search. Open the best sources with browser_navigate and read them with browser_read or read_screen. Prefer official docs, tutorials and reputable sites.
             3. Search for videos: browser_navigate to https://www.youtube.com/results?search_query=$encoded and read the titles and channels with read_screen. Open one or two good videos and read what is visible on screen (title, description, chapters). Never claim you watched a video you did not read.

@@ -1699,7 +1699,8 @@ class AgentEngine(
             if (background && mode == PermissionMode.CONFIRM_ALL) return ToolResult(false, BACKGROUND_NEEDS_APPROVALS)
             val access = SubagentAccess.of(agentMode, background,
                 readOnlyRequested = args["read_only"]?.jsonPrimitive?.booleanOrNull == true,
-                actionToolsOn = cavemanSettings().subagentFullAccess)
+                actionToolsOn = cavemanSettings().subagentFullAccess,
+                learning = args["learn"]?.jsonPrimitive?.booleanOrNull == true)
             val childContext = try { args["agent"]?.jsonPrimitive?.contentOrNull?.takeIf(String::isNotBlank)?.let { runConfig?.child(it) } ?: runConfig }
                 catch (e: IllegalArgumentException) { return ToolResult(false, e.message ?: "Unknown agent.") }
             val requestedModel = args["model"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
